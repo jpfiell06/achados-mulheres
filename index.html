@@ -1,1 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Achados de Roupa</title>
+<meta name="claude:search" content="Vitrine de links de afiliado de roupas da Shopee e da Shein. A pessoa escolhe uma peça e abre a loja. Página para celular, também chamada de link na bio.">
+<style>
+:root{color-scheme:light;--bg:#faf7f5;--card:#fff;--ink:#3b0d1f;--shopee:#7a1f3d;--shein:#7a1f3d;--sheintx:#fff;--tag:#e8b4b8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#22080f;--card:#3b0d1f;--ink:#faf7f5}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#22080f;--card:#3b0d1f;--ink:#faf7f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
+h1,h2{font-family:Georgia,serif}
+main{max-width:30rem;margin:0 auto;padding:2rem 1rem}
+h1{font-size:2.4rem;line-height:1;margin:0 0 .5rem}
+.item{background:var(--card);border-radius:1rem 1rem .25rem .25rem;padding:1rem;margin-top:1rem;border-top:.4rem dashed var(--tag)}
+h2{font-size:1.15rem;margin:0 0 .25rem}
+.item p{margin:0 0 .75rem}
+video{display:block;width:100%;aspect-ratio:9/16;max-height:70vh;object-fit:cover;background:var(--tag);border-radius:.5rem;margin-bottom:.75rem}
+a{display:block;text-align:center;padding:.85rem;border-radius:.5rem;font-weight:700;text-decoration:none;color:#fff}
+.shopee{background:var(--shopee)}
+.shein{background:var(--shein);color:var(--sheintx)}
+a:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+small{display:block;margin-top:1.5rem;line-height:1.5}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);display:flex;gap:1.25rem;overflow-x:auto;padding:.75rem 0;z-index:2}
+nav button{font:inherit;background:none;border:0;color:var(--ink);padding:.25rem 0;cursor:pointer;white-space:nowrap;background-image:linear-gradient(var(--shopee),var(--shopee));background-repeat:no-repeat;background-position:0 100%;background-size:0 2px;transition:background-size .3s}
+nav button[aria-pressed="true"]{background-size:100% 2px;font-weight:700}
+.preco{display:inline-block;position:relative;background:var(--tag);color:#3b0d1f;font:700 1.1rem Georgia,serif;padding:.35rem .8rem .35rem 1.6rem;margin:0 0 .75rem;border-radius:.25rem;transform-origin:.7rem 50%}
+.preco::before{content:"";position:absolute;left:.5rem;top:calc(50% - .25rem);width:.5rem;height:.5rem;border-radius:50%;background:var(--card)}
+.visto .preco{animation:balanca 1.1s ease-out}
+@keyframes balanca{0%{transform:rotate(-14deg)}35%{transform:rotate(8deg)}65%{transform:rotate(-4deg)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.visto .preco{animation:none}nav button{transition:none}}
+[hidden]{display:none!important}
+.faixa{display:block;margin:.5rem 0}
+select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--tag);border-radius:.5rem;padding:.4rem;margin-left:.5rem}
+details{background:var(--card);border-radius:.5rem;padding:.9rem 1rem;margin-top:.5rem}
+summary{cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>Achados de moda feminina</h1>
+<p>Veja cada peça em vídeo antes de escolher. Gostou? O botão leva direto pra loja, com preço e tamanhos.</p>
+
+<nav aria-label="Seções"></nav>
+<label class="faixa">Preço<select id="preco"><option value="0">Todos</option><option value="50">Até R$ 50</option><option value="70">Até R$ 70</option><option value="100">Até R$ 100</option></select></label>
+<div id="lista"></div>
+<p id="vazio" role="status" hidden>Nenhuma peça nessa combinação. Tente outra seção ou outra faixa de preço.</p>
+<script>
+// Para adicionar uma peça, copie uma linha e troque os dados.
+const pecas = [
+  // [seção, nome, preço, descrição, vídeo, loja, link]
+  ["Vestidos","Vestido longo plus size","R$ 79,98","Uma peça só e o look está montado. Para almoços, comemorações e dias em que você quer se arrumar sem combinar nada. Veja o caimento no vídeo.","ScreenRecording_12-24-2026%2019-11-37_1.mov","Shopee","https://s.shopee.com.br/1gLDJjGzUX"]
+];
+const nav=document.querySelector("nav"),lista=document.getElementById("lista");
+for(const [sec,nome,preco,desc,video,loja,link] of pecas){
+  lista.insertAdjacentHTML("beforeend",`<section class="item" data-s="${sec}" data-p="${parseFloat(preco.replace(/[^\d,]/g,"").replace(",","."))}"><h2>${nome}</h2><video src="${video}" controls playsinline preload="metadata"></video><div class="preco">${preco}</div><p>${desc}</p><a class="${loja.toLowerCase()}" href="${link}" target="_blank" rel="noopener sponsored">Ver tamanhos na ${loja}</a></section>`);
+}
+const itens=[...lista.children];
+const faixa=document.getElementById("preco"),vazio=document.getElementById("vazio");
+let secao="Tudo";
+function filtrar(){
+  lista.querySelectorAll("video").forEach(v=>v.pause());
+  const max=+faixa.value;
+  itens.forEach(i=>i.hidden=(secao!=="Tudo"&&i.dataset.s!==secao)||(max&&+i.dataset.p>max));
+  vazio.hidden=itens.some(i=>!i.hidden);
+}
+faixa.onchange=filtrar;
+// Um vídeo por vez
+lista.addEventListener("play",e=>lista.querySelectorAll("video").forEach(v=>v!==e.target&&v.pause()),true);
+for(const nome of ["Tudo",...new Set(pecas.map(p=>p[0]))]){
+  const b=document.createElement("button");
+  b.textContent=nome;b.setAttribute("aria-pressed",nome==="Tudo");
+  b.onclick=()=>{
+    nav.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+    secao=nome;filtrar();
+  };
+  nav.append(b);
+}
+const olho=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("visto")),{threshold:.4});
+itens.forEach(i=>olho.observe(i));
+</script>
+
+<h2>Dúvidas</h2>
+<details><summary>Onde eu pago?</summary><p>Direto na Shopee ou na Shein. Esta página não vende nem pede seus dados.</p></details>
+<details><summary>Como escolho o tamanho?</summary><p>Compare suas medidas com a tabela do anúncio na loja e leia as avaliações.</p></details>
+<details><summary>Quanto é o frete e quando chega?</summary><p>A loja mostra o valor e o prazo pro seu CEP antes de você pagar.</p></details>
+<details><summary>E se eu precisar trocar?</summary><p>A troca ou devolução é pedida no seu pedido, dentro da loja onde você comprou.</p></details>
+
+<small>Esta página tem links de afiliado: posso ganhar uma comissão se você comprar, sem custo extra pra você. Os preços podem mudar; vale o que aparecer na loja.</small>
+</main>
+</body>
+</html>
 
