@@ -51,7 +51,8 @@ summary{cursor:pointer;font-weight:700}
 // Para adicionar uma peça, copie uma linha e troque os dados.
 const pecas = [
   // [seção, nome, preço, descrição, vídeo, loja, link]
-  ["Vestidos","Vestido longo plus size","R$ 79,98","Uma peça só e o look está montado. Para almoços, comemorações e dias em que você quer se arrumar sem combinar nada. Veja o caimento no vídeo.","ScreenRecording_12-24-2026%2019-11-37_1.mov","Shopee","https://s.shopee.com.br/1gLDJjGzUX"]
+  ["Vestidos","Vestido longo plus size","R$ 79,98","Uma peça só e o look está montado. Para almoços, comemorações e dias em que você quer se arrumar sem combinar nada. Veja o caimento no vídeo.","ScreenRecording_12-24-2026%2019-11-37_1.mov","Shopee","https://s.shopee.com.br/1gLDJjGzUX"],
+  ["Vestidos","Vestido midi de suede assimétrico","R$ 78,90","Soltinho e casual, com barra assimétrica que dá um ar arrumado sem esforço. Do trabalho ao jantar, é só trocar o calçado.","ScreenRecording_12-25-2026%2023-16-47_1.mov","Shopee","https://s.shopee.com.br/7Kzbvr1Njl"]
 ];
 const nav=document.querySelector("nav"),lista=document.getElementById("lista");
 for(const [sec,nome,preco,desc,video,loja,link] of pecas){
@@ -92,4 +93,3 @@ itens.forEach(i=>olho.observe(i));
 </main>
 </body>
 </html>
-
